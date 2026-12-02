@@ -1,517 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Озон фонтанная</title>
 <style>
 :root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#263550;--text:#eef4ff;--muted:#91a2bf;--blue:#4f8cff;--cyan:#49d7e8;--red:#ff6b7d;--green:#4bd6a0}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17294a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17294a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:24px clamp(16px,4vw,48px) 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:13px}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;color:#071222;font-size:20px;box-shadow:0 8px 30px #347cff55}
-h1{font-size:clamp(21px,3vw,29px);margin:0;letter-spacing:-.6px}
-.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;color:#071222;font-size:20px;box-shadow:0 8px 30px #347cff55}
+h1{font-size:clamp(21px,3vw,29px);margin:0;letter-spacing:-.6px}.sub{color:var(--muted);font-size:13px;margin-top:3px}
 .header-right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer;font:600 13px inherit;transition:.18s}
-button:hover{border-color:#568fff;transform:translateY(-1px)}
-button.primary{background:linear-gradient(135deg,#3979ef,#3d9bdc);border:0;color:white}
-button.danger{color:#ff9aa6;border-color:#653746}
+button:hover{border-color:#568fff;transform:translateY(-1px)}button.primary{background:linear-gradient(135deg,#3979ef,#3d9bdc);border:0;color:white}button.danger{color:#ff9aa6;border-color:#653746}
 nav{display:flex;gap:8px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
-.tab{background:transparent;color:var(--muted);border-color:transparent}
-.tab.active{color:white;background:#1b2b49;border-color:#34527e}
+.tab{background:transparent;color:var(--muted);border-color:transparent}.tab.active{color:white;background:#1b2b49;border-color:#34527e}
 main{padding:24px clamp(16px,4vw,48px);max-width:1600px;margin:auto}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.month-control{display:flex;align-items:center;gap:10px}
-.month-title{font-size:21px;font-weight:750;min-width:185px;text-align:center;text-transform:capitalize}
-.muted{color:var(--muted)}
-.hint{font-size:12px;color:var(--muted)}
+.month-control{display:flex;align-items:center;gap:10px}.month-title{font-size:21px;font-weight:750;min-width:185px;text-align:center;text-transform:capitalize}
+.muted{color:var(--muted)}.hint{font-size:12px;color:var(--muted)}
 .calendar-wrap{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}
 .weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .weekdays div{padding:12px 8px;text-align:center;color:var(--muted);font-size:12px;font-weight:700;border-bottom:1px solid var(--line);background:#111a2b}
 .day{min-height:132px;padding:9px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;cursor:pointer;min-width:0}
-.day:nth-child(7n){border-right:0}
-.day:hover{background:#17243b}
-.day.other{opacity:.38}
-.day.today .date{background:var(--blue);color:white}
+.day:nth-child(7n){border-right:0}.day:hover{background:#17243b}.day.other{opacity:.38}.day.today .date{background:var(--blue);color:white}
 .date{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;font-size:12px;font-weight:700;margin-bottom:7px}
 .event{font-size:11px;padding:5px 7px;border-radius:7px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#203c65;border-left:3px solid var(--blue);color:#dceaff}
-.event.green{background:#153b37;border-color:var(--green)}
-.event.orange{background:#49351f;border-color:#f4ad54}
+.event.green{background:#153b37;border-color:var(--green)}.event.orange{background:#49351f;border-color:#f4ad54}
 .day-add{font-size:10px;color:#7085a7;margin-top:5px}
-.section{display:none}
-.section.active{display:block}
+.section{display:none}.section.active{display:block}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}
 .lost-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px}
 .lost-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:9px}
-.lost-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cell{font-size:19px;font-weight:800;color:#9fc1ff}
-.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#193d39;color:#70e2bd}
-.lost-type{font-size:16px;font-weight:700}
-.lost-meta{font-size:12px;color:var(--muted)}
+.lost-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.cell{font-size:19px;font-weight:800;color:#9fc1ff}
+.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#49351f;color:#f4bd72}.pill.found{background:#193d39;color:#70e2bd}
+.lost-card.is-found{border-color:#28634f}.lost-card.is-missing{border-color:#65404a}.lost-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.status-btn{padding:7px 10px;font-size:12px}.status-btn.found{color:#70e2bd;border-color:#28634f}.status-btn.missing{color:#ff9aa6;border-color:#65404a}.delete-lost{color:#ff9aa6;border-color:#653746;padding:7px 10px;font-size:12px}
+.lost-type{font-size:16px;font-weight:700}.lost-meta{font-size:12px;color:var(--muted)}
 .card-actions{display:flex;justify-content:flex-end;margin-top:5px}
 .empty{padding:42px 15px;text-align:center;color:var(--muted);border:1px dashed #344563;border-radius:14px;grid-column:1/-1}
-.modal-back{position:fixed;inset:0;background:#030711bb;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
-.modal-back.open{display:flex}
+.modal-back{position:fixed;inset:0;background:#030711bb;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.open{display:flex}
 .modal{width:min(460px,100%);background:#141e32;border:1px solid #344967;border-radius:18px;padding:21px;box-shadow:0 25px 80px #0009}
-.modal h2{margin:0 0 16px;font-size:20px}
-.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
-.field label{font-size:12px;color:var(--muted);font-weight:650}
+.modal h2{margin:0 0 16px;font-size:20px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:650}
 input,select,textarea{width:100%;background:#0c1424;color:var(--text);border:1px solid #30415f;border-radius:10px;padding:11px 12px;font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .footer-note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.5}
-@media(max-width:700px){
-header{padding-top:17px}
-.day{min-height:93px;padding:5px}
-.weekdays div{font-size:10px;padding:9px 2px}
-.event{font-size:9px;padding:4px 4px}
-.day-add{display:none}
-.date{width:23px;height:23px}
-.month-title{font-size:17px;min-width:145px}
-}
+@media(max-width:700px){header{padding-top:17px}.day{min-height:93px;padding:5px}.weekdays div{font-size:10px;padding:9px 2px}.event{font-size:9px;padding:4px 4px}.day-add{display:none}.date{width:23px;height:23px}.month-title{font-size:17px;min-width:145px}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="brand">
-  <div class="logo">О</div>
-  <div>
-   <h1>Озон фонтанная</h1>
-   <div class="sub">Рабочее пространство · график и потерянные товары</div>
-  </div>
- </div>
- <div class="header-right">
-  <span class="hint" id="dbStatus">Подключение к базе…</span>
-  <span class="hint" id="todayLabel"></span>
-  <button id="exportBtn">Экспорт данных</button>
-  <button id="importBtn">Импорт</button>
-  <input id="importFile" type="file" accept="application/json" hidden>
- </div>
+ <div class="brand"><div class="logo">О</div><div><h1>Озон фонтанная</h1><div class="sub">Рабочее пространство · график и потерянные товары</div></div></div>
+ <div class="header-right"><span class="hint" id="dbStatus">Подключение к базе…</span><span class="hint" id="todayLabel"></span><button id="exportBtn">Экспорт данных</button><button id="importBtn">Импорт</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </header>
-
-<nav>
- <button class="tab active" data-tab="schedule">Рабочий график</button>
- <button class="tab" data-tab="lost">Потерянные товары</button>
-</nav>
-
+<nav><button class="tab active" data-tab="schedule">Рабочий график</button><button class="tab" data-tab="lost">Потерянные товары</button></nav>
 <main>
 <section class="section active" id="schedule">
  <div class="toolbar">
-  <div>
-   <div class="month-control">
-    <button id="prevMonth">←</button>
-    <div class="month-title" id="monthTitle"></div>
-    <button id="nextMonth">→</button>
-    <button id="todayBtn">Сегодня</button>
-   </div>
-   <div class="hint" style="margin-top:8px">Нажмите на дату, чтобы добавить или посмотреть смены</div>
-  </div>
+  <div><div class="month-control"><button id="prevMonth">←</button><div class="month-title" id="monthTitle"></div><button id="nextMonth">→</button><button id="todayBtn">Сегодня</button></div><div class="hint" style="margin-top:8px">Нажмите на дату, чтобы добавить или посмотреть смены</div></div>
   <button class="primary" id="addShift">＋ Добавить смену</button>
  </div>
- <div class="calendar-wrap">
-  <div class="weekdays">
-   <div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
-  </div>
-  <div class="calendar" id="calendar"></div>
- </div>
+ <div class="calendar-wrap"><div class="weekdays"><div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div></div><div class="calendar" id="calendar"></div></div>
  <div class="footer-note">Нажмите на любую дату, чтобы добавить смену. Все изменения сохраняются в общей базе и видны сотрудникам.</div>
 </section>
-
 <section class="section" id="lost">
- <div class="toolbar">
-  <div>
-   <h2 style="margin:0 0 4px">Потерянные товары</h2>
-   <div class="hint">Добавляйте найденные вещи, чтобы коллеги могли их найти</div>
-  </div>
-  <button class="primary" id="addLost">＋ Добавить товар</button>
- </div>
+ <div class="toolbar"><div><h2 style="margin:0 0 4px">Потерянные товары</h2><div class="hint">Добавляйте найденные вещи, чтобы коллеги могли их найти</div></div><button class="primary" id="addLost">＋ Добавить товар</button></div>
  <div class="lost-grid" id="lostList"></div>
  <div class="footer-note">Указывайте только номер ячейки и тип товара. Не публикуйте персональные данные клиентов.</div>
 </section>
 </main>
-
-<div class="modal-back" id="shiftModal">
- <div class="modal">
-  <h2 id="shiftHeading">Новая смена</h2>
-  <div class="field"><label>Дата</label><input type="date" id="shiftDate"></div>
-  <div class="field"><label>Сотрудник</label><input id="employee" placeholder="Имя сотрудника"></div>
-  <div class="field"><label>Время</label>
-   <div style="display:flex;gap:8px">
-    <input type="time" id="startTime" value="09:00">
-    <input type="time" id="endTime" value="18:00">
-   </div>
-  </div>
-  <div class="field"><label>Примечание (необязательно)</label><input id="shiftNote" placeholder="Например, приёмка"></div>
-  <div class="modal-actions">
-   <button class="danger" id="deleteShift" style="margin-right:auto;display:none">Удалить</button>
-   <button class="cancel">Отмена</button>
-   <button class="primary" id="saveShift">Сохранить</button>
-  </div>
- </div>
-</div>
-
-<div class="modal-back" id="lostModal">
- <div class="modal">
-  <h2>Добавить потерянный товар</h2>
-  <div class="field"><label>Номер ячейки</label><input id="cellNumber" placeholder="Например, A-014" maxlength="30"></div>
-  <div class="field"><label>Тип товара</label><input id="itemType" placeholder="Например, наушники, одежда, ключи" maxlength="100"></div>
-  <div class="field"><label>Дополнительная информация (необязательно)</label><textarea id="itemNote" rows="2" placeholder="Цвет или краткое описание"></textarea></div>
-  <div class="modal-actions">
-   <button class="cancel">Отмена</button>
-   <button class="primary" id="saveLost">Опубликовать</button>
-  </div>
- </div>
-</div>
-
+<div class="modal-back" id="shiftModal"><div class="modal"><h2 id="shiftHeading">Новая смена</h2>
+ <div class="field"><label>Дата</label><input type="date" id="shiftDate"></div>
+ <div class="field"><label>Сотрудник</label><input id="employee" placeholder="Имя сотрудника"></div>
+ <div class="field"><label>Время</label><div style="display:flex;gap:8px"><input type="time" id="startTime" value="09:00"><input type="time" id="endTime" value="18:00"></div></div>
+ <div class="field"><label>Примечание (необязательно)</label><input id="shiftNote" placeholder="Например, приёмка"></div>
+ <div class="modal-actions"><button class="danger" id="deleteShift" style="margin-right:auto;display:none">Удалить</button><button class="cancel">Отмена</button><button class="primary" id="saveShift">Сохранить</button></div></div></div>
+<div class="modal-back" id="lostModal"><div class="modal"><h2>Добавить потерянный товар</h2>
+ <div class="field"><label>Номер ячейки</label><input id="cellNumber" placeholder="Например, A-014" maxlength="30"></div>
+ <div class="field"><label>Тип товара</label><input id="itemType" placeholder="Например, наушники, одежда, ключи" maxlength="100"></div>
+ <div class="field"><label>Кто добавил (имя сотрудника)</label><input id="reportedBy" placeholder="Имя сотрудника" maxlength="80"></div>
+ <div class="field"><label>Дополнительная информация (необязательно)</label><textarea id="itemNote" rows="2" placeholder="Цвет или краткое описание"></textarea></div>
+ <div class="modal-actions"><button class="cancel">Отмена</button><button class="primary" id="saveLost">Опубликовать</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-
-// НАСТРОЙКИ SUPABASE
+// Вставьте сюда Project URL и anon/public key из Supabase.
+// Никогда не вставляйте сюда service_role key или пароль базы данных.
 const SUPABASE_URL = 'https://zsoqkiurswlapwymvckp.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_1Mt6NHt2gcdt287m4JwOGQ_jT206j65';
 
-const $ = id => document.getElementById(id);
-const today = new Date();
-
-let view = new Date(today.getFullYear(),today.getMonth(),1);
-let editingId = null;
-let shifts = [];
-let lost = [];
-let db = null;
-let ready = false;
-
-const iso = d =>
- `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-
-const monthFmt = new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'});
-
-$('todayLabel').textContent =
- today.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
-
-function esc(s){
- return String(s??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function status(msg,isError=false){
- let el = $('dbStatus');
- if(el){
-  el.textContent = msg;
-  el.style.color = isError?'#ff9aa6':'#70e2bd';
- }
-}
-
-function ensureConfigured(){
- if(!window.supabase){
-  alert('Не удалось загрузить библиотеку Supabase. Проверьте интернет.');
-  return false;
- }
- if(!SUPABASE_ANON_KEY){
-  alert('Не указан публичный ключ Supabase.');
-  return false;
- }
- return true;
-}
-
-// ЗАГРУЗКА ДАННЫХ ИЗ БАЗЫ
+const $=id=>document.getElementById(id), today=new Date();
+let view=new Date(today.getFullYear(),today.getMonth(),1),editingId=null;
+let shifts=[],lost=[],db=null,ready=false;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monthFmt=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'});
+$('todayLabel').textContent=today.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function status(msg,isError=false){let el=$('dbStatus');if(el){el.textContent=msg;el.style.color=isError?'#ff9aa6':'#70e2bd'}}
+function ensureConfigured(){if(!window.supabase){alert('Не удалось загрузить библиотеку Supabase. Проверьте подключение к интернету.');return false}if(!SUPABASE_ANON_KEY||SUPABASE_ANON_KEY.includes('ВСТАВЬТЕ_')){alert('Сначала вставьте anon/public key из Supabase в index.html.');return false}return true}
 async function loadData(){
- const [a,b] = await Promise.all([
+ const [a,b]=await Promise.all([
   db.from('shifts').select('*').order('work_date'),
   db.from('lost_items').select('*').order('created_at',{ascending:false})
  ]);
-
- if(a.error) throw a.error;
- if(b.error) throw b.error;
-
- shifts = (a.data||[]).map(x=>({
-  id:String(x.id),
-  date:x.work_date,
-  employee:x.title,
-  start:(x.start_time||'09:00').slice(0,5),
-  end:(x.end_time||'18:00').slice(0,5),
-  note:x.notes||''
- }));
-
- lost = (b.data||[]).map(x=>({
-  id:String(x.id),
-  cell:x.cell_number,
-  type:x.item_type,
-  note:x.description||'',
-  created:new Date(x.created_at).getTime()
- }));
-
- renderCalendar();
- renderLost();
- ready = true;
- status('Подключено к общей базе · данные синхронизированы');
+ if(a.error)throw a.error;if(b.error)throw b.error;
+ shifts=(a.data||[]).map(x=>({id:String(x.id),date:x.work_date,employee:x.title,start:(x.start_time||'09:00').slice(0,5),end:(x.end_time||'18:00').slice(0,5),note:x.notes||''}));
+ lost=(b.data||[]).map(x=>({id:String(x.id),cell:x.cell_number,type:x.item_type,note:x.description||'',employee:x.reported_by||'',found:!!x.found,created:new Date(x.created_at).getTime()}));
+ renderCalendar();renderLost();ready=true;status('Подключено к общей базе · данные синхронизированы');
 }
-
-// КАЛЕНДАРЬ
 function renderCalendar(){
- $('monthTitle').textContent = monthFmt.format(view);
-
- let first = new Date(view.getFullYear(),view.getMonth(),1);
- let start = (first.getDay()+6)%7;
- let gridStart = new Date(first);
-
- gridStart.setDate(first.getDate()-start);
-
- let out = '';
-
- for(let i=0;i<42;i++){
-  let d = new Date(gridStart);
-  d.setDate(gridStart.getDate()+i);
-
-  let key = iso(d);
-  let items = shifts.filter(x=>x.date===key);
-
-  out += `
-  <div class="day ${d.getMonth()!==view.getMonth()?'other':''} ${key===iso(today)?'today':''}" data-date="${key}">
-   <div class="date">${d.getDate()}</div>
-   ${items.slice(0,3).map(x=>`
-    <div class="event" data-edit="${esc(x.id)}" title="${esc(x.employee)}">
-     ${esc(x.start)}–${esc(x.end)} ${esc(x.employee)}
-    </div>
-   `).join('')}
-   ${items.length>3?`<div class="hint">ещё ${items.length-3}</div>`:''}
-   <div class="day-add">+ добавить</div>
-  </div>`;
- }
-
- $('calendar').innerHTML = out;
-
- $('calendar').querySelectorAll('.day').forEach(el=>{
-  el.addEventListener('click',e=>{
-   let event = e.target.closest('[data-edit]');
-   if(event){
-    e.stopPropagation();
-    openShift(el.dataset.date,event.dataset.edit);
-   }else{
-    openShift(el.dataset.date);
-   }
-  });
- });
+ $('monthTitle').textContent=monthFmt.format(view);let first=new Date(view.getFullYear(),view.getMonth(),1),start=(first.getDay()+6)%7;
+ let gridStart=new Date(first);gridStart.setDate(first.getDate()-start);let out='';
+ for(let i=0;i<42;i++){let d=new Date(gridStart);d.setDate(gridStart.getDate()+i);let key=iso(d),items=shifts.filter(x=>x.date===key);
+ out+=`<div class="day ${d.getMonth()!==view.getMonth()?'other':''} ${key===iso(today)?'today':''}" data-date="${key}"><div class="date">${d.getDate()}</div>${items.slice(0,3).map(x=>`<div class="event" data-edit="${esc(x.id)}" title="${esc(x.employee)}">${esc(x.start)}–${esc(x.end)} ${esc(x.employee)}</div>`).join('')}${items.length>3?`<div class="hint">ещё ${items.length-3}</div>`:''}<div class="day-add">+ добавить</div></div>`}
+ $('calendar').innerHTML=out;
+ $('calendar').querySelectorAll('.day').forEach(el=>el.addEventListener('click',e=>{let event=e.target.closest('[data-edit]');if(event){e.stopPropagation();openShift(el.dataset.date,event.dataset.edit)}else openShift(el.dataset.date)}));
 }
-
-function openShift(date,id=null){
- editingId = id;
- let item = id?shifts.find(x=>x.id===id):null;
-
- $('shiftHeading').textContent = item?'Изменить смену':'Новая смена';
- $('shiftDate').value = item?.date||date||iso(today);
- $('employee').value = item?.employee||'';
- $('startTime').value = item?.start||'09:00';
- $('endTime').value = item?.end||'18:00';
- $('shiftNote').value = item?.note||'';
- $('deleteShift').style.display = item?'block':'none';
- $('shiftModal').classList.add('open');
-}
-
-// СОХРАНЕНИЕ СМЕНЫ
-$('saveShift').onclick = async()=>{
- let date = $('shiftDate').value;
- let employee = $('employee').value.trim();
- let start = $('startTime').value;
- let end = $('endTime').value;
-
- if(!date||!employee||!start||!end){
-  alert('Заполните дату, сотрудника и время.');
-  return;
- }
-
- if(end<=start){
-  alert('Время окончания должно быть позже начала.');
-  return;
- }
-
- if(!ready) return alert('База ещё подключается.');
-
- const row = {
-  work_date:date,
-  title:employee,
-  start_time:start,
-  end_time:end,
-  notes:$('shiftNote').value.trim()
- };
-
- const result = editingId
-  ? await db.from('shifts').update(row).eq('id',Number(editingId))
-  : await db.from('shifts').insert(row);
-
- if(result.error){
-  alert('Не удалось сохранить смену: '+result.error.message);
-  return;
- }
-
- closeModals();
- await loadData();
-};
-
-// УДАЛЕНИЕ СМЕНЫ
-$('deleteShift').onclick = async()=>{
- if(!editingId||!confirm('Удалить эту смену?')) return;
-
- const {error} = await db.from('shifts').delete().eq('id',Number(editingId));
-
- if(error){
-  alert('Не удалось удалить смену: '+error.message);
-  return;
- }
-
- closeModals();
- await loadData();
-};
-
-// ПОТЕРЯННЫЕ ТОВАРЫ
-function renderLost(){
- let root = $('lostList');
-
- if(!lost.length){
-  root.innerHTML = '<div class="empty">Пока нет записей.<br>Нажмите «Добавить товар», чтобы сообщить о найденной вещи.</div>';
-  return;
- }
-
- root.innerHTML = lost.slice().sort((a,b)=>b.created-a.created).map(x=>`
-  <article class="lost-card">
-   <div class="lost-top">
-    <span class="cell">Ячейка ${esc(x.cell)}</span>
-    <span class="pill">Опубликовано</span>
-   </div>
-   <div class="lost-type">${esc(x.type)}</div>
-   ${x.note?`<div class="lost-meta">${esc(x.note)}</div>`:''}
-   <div class="lost-meta">Добавлено: ${new Date(x.created).toLocaleString('ru-RU')}</div>
-  </article>
- `).join('');
-}
-
-// ДОБАВЛЕНИЕ ПОТЕРЯННОГО ТОВАРА
-$('saveLost').onclick = async()=>{
- let cell = $('cellNumber').value.trim();
- let type = $('itemType').value.trim();
-
- if(!cell||!type){
-  alert('Укажите номер ячейки и тип товара.');
-  return;
- }
-
- if(!ready) return alert('База ещё подключается.');
-
- const {error} = await db.from('lost_items').insert({
-  cell_number:cell,
-  item_type:type,
-  description:$('itemNote').value.trim()
- });
-
- if(error){
-  alert('Не удалось опубликовать товар: '+error.message);
-  return;
- }
-
- $('cellNumber').value = '';
- $('itemType').value = '';
- $('itemNote').value = '';
-
- closeModals();
- await loadData();
-};
-
-// ЗАКРЫТИЕ ОКОН
-function closeModals(){
- document.querySelectorAll('.modal-back').forEach(x=>x.classList.remove('open'));
-}
-
+function openShift(date,id=null){editingId=id;let item=id?shifts.find(x=>x.id===id):null;$('shiftHeading').textContent=item?'Изменить смену':'Новая смена';$('shiftDate').value=item?.date||date||iso(today);$('employee').value=item?.employee||'';$('startTime').value=item?.start||'09:00';$('endTime').value=item?.end||'18:00';$('shiftNote').value=item?.note||'';$('deleteShift').style.display=item?'block':'none';$('shiftModal').classList.add('open')}
+$('saveShift').onclick=async()=>{let date=$('shiftDate').value,employee=$('employee').value.trim(),start=$('startTime').value,end=$('endTime').value;if(!date||!employee||!start||!end){alert('Заполните дату, сотрудника и время.');return}if(end<=start){alert('Время окончания должно быть позже начала.');return}if(!ready)return alert('База ещё подключается.');
+ const row={work_date:date,title:employee,start_time:start,end_time:end,notes:$('shiftNote').value.trim()};
+ const result=editingId?await db.from('shifts').update(row).eq('id',Number(editingId)):await db.from('shifts').insert(row);
+ if(result.error){alert('Не удалось сохранить смену: '+result.error.message);return}closeModals();await loadData();};
+$('deleteShift').onclick=async()=>{if(!editingId||!confirm('Удалить эту смену?'))return;const {error}=await db.from('shifts').delete().eq('id',Number(editingId));if(error){alert('Не удалось удалить смену: '+error.message);return}closeModals();await loadData()};
+function renderLost(){let root=$('lostList');if(!lost.length){root.innerHTML='<div class="empty">Пока нет записей.<br>Нажмите «Добавить товар», чтобы сообщить о потерянной вещи.</div>';return}
+ root.innerHTML=lost.slice().sort((a,b)=>b.created-a.created).map(x=>`<article class="lost-card ${x.found?'is-found':'is-missing'}"><div class="lost-top"><span class="cell">Ячейка ${esc(x.cell)}</span><span class="pill ${x.found?'found':''}">${x.found?'✓ Найдено':'✕ Не найдено'}</span></div><div class="lost-type">${esc(x.type)}</div>${x.note?`<div class="lost-meta">${esc(x.note)}</div>`:''}<div class="lost-meta">Добавил: ${esc(x.employee||'Не указано')}</div><div class="lost-meta">Добавлено: ${new Date(x.created).toLocaleString('ru-RU')}</div><div class="lost-status"><button class="status-btn ${x.found?'missing':'found'}" data-status-id="${esc(x.id)}" data-found="${x.found?'false':'true'}">${x.found?'✕ Отметить как не найдено':'✓ Отметить как найдено'}</button>${x.found?`<button class="delete-lost" data-delete-id="${esc(x.id)}">Удалить запись</button>`:''}</div></article>`).join('');
+ root.querySelectorAll('[data-status-id]').forEach(btn=>btn.onclick=()=>setLostStatus(btn.dataset.statusId,btn.dataset.found==='true'));
+ root.querySelectorAll('[data-delete-id]').forEach(btn=>btn.onclick=()=>deleteFoundLost(btn.dataset.deleteId));}
+async function setLostStatus(id,found){if(!ready)return alert('База ещё подключается.');const {error}=await db.from('lost_items').update({found}).eq('id',Number(id));if(error){alert('Не удалось изменить статус: '+error.message);return}await loadData()}
+async function deleteFoundLost(id){const item=lost.find(x=>x.id===String(id));if(!item||!item.found)return alert('Удалять можно только товар со статусом «Найдено».');if(!confirm(`Удалить запись «${item.type}», ячейка ${item.cell}?`))return;const {error}=await db.from('lost_items').delete().eq('id',Number(id)).eq('found',true);if(error){alert('Не удалось удалить запись: '+error.message);return}await loadData()}
+$('saveLost').onclick=async()=>{let cell=$('cellNumber').value.trim(),type=$('itemType').value.trim(),employee=$('reportedBy').value.trim();if(!cell||!type||!employee){alert('Укажите номер ячейки, тип товара и имя сотрудника.');return}if(!ready)return alert('База ещё подключается.');const {error}=await db.from('lost_items').insert({cell_number:cell,item_type:type,description:$('itemNote').value.trim(),reported_by:employee,found:false});if(error){alert('Не удалось опубликовать товар: '+error.message);return}$('cellNumber').value='';$('itemType').value='';$('reportedBy').value='';$('itemNote').value='';closeModals();await loadData()};
+function closeModals(){document.querySelectorAll('.modal-back').forEach(x=>x.classList.remove('open'))}
 document.querySelectorAll('.cancel').forEach(b=>b.onclick=closeModals);
-
-document.querySelectorAll('.modal-back').forEach(m=>{
- m.addEventListener('click',e=>{
-  if(e.target===m) closeModals();
- });
-});
-
-// КНОПКИ
-$('addShift').onclick = ()=>openShift(iso(today));
-$('addLost').onclick = ()=>$('lostModal').classList.add('open');
-
-$('prevMonth').onclick = ()=>{
- view.setMonth(view.getMonth()-1);
- renderCalendar();
-};
-
-$('nextMonth').onclick = ()=>{
- view.setMonth(view.getMonth()+1);
- renderCalendar();
-};
-
-$('todayBtn').onclick = ()=>{
- view = new Date(today.getFullYear(),today.getMonth(),1);
- renderCalendar();
-};
-
-// ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
-document.querySelectorAll('.tab').forEach(b=>{
- b.onclick = ()=>{
-  document.querySelectorAll('.tab,.section').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  $(b.dataset.tab).classList.add('active');
- };
-});
-
-// ЭКСПОРТ
-$('exportBtn').onclick = ()=>{
- let blob = new Blob([JSON.stringify({shifts,lost},null,2)],{type:'application/json'});
- let a = document.createElement('a');
- a.href = URL.createObjectURL(blob);
- a.download = 'ozon-fontannaya-data.json';
- a.click();
- URL.revokeObjectURL(a.href);
-};
-
-$('importBtn').style.display = 'none';
-$('importFile').style.display = 'none';
-
-// ПОДКЛЮЧЕНИЕ SUPABASE
-async function init(){
- if(!ensureConfigured()){
-  status('Ожидает настройки ключа',true);
-  return;
- }
-
- db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
- );
-
- try{
-  await loadData();
-
-  db.channel('public-data-changes')
-   .on('postgres_changes',{
-    event:'*',
-    schema:'public',
-    table:'shifts'
-   },()=>loadData().catch(e=>status(e.message,true)))
-   .on('postgres_changes',{
-    event:'*',
-    schema:'public',
-    table:'lost_items'
-   },()=>loadData().catch(e=>status(e.message,true)))
-   .subscribe();
-
- }catch(e){
-  status('Ошибка базы: '+e.message,true);
-  alert('Ошибка подключения к Supabase: '+e.message);
- }
-}
-
-renderCalendar();
-renderLost();
-init();
-
+document.querySelectorAll('.modal-back').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+$('addShift').onclick=()=>openShift(iso(today));$('addLost').onclick=()=>$('lostModal').classList.add('open');
+$('prevMonth').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};$('todayBtn').onclick=()=>{view=new Date(today.getFullYear(),today.getMonth(),1);renderCalendar()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({shifts,lost},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ozon-fontannaya-data.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').style.display='none';$('importFile').style.display='none';
+async function init(){if(!ensureConfigured()){status('Ожидает настройки ключа',true);return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);try{await loadData();db.channel('public-data-changes').on('postgres_changes',{event:'*',schema:'public',table:'shifts'},()=>loadData().catch(e=>status(e.message,true))).on('postgres_changes',{event:'*',schema:'public',table:'lost_items'},()=>loadData().catch(e=>status(e.message,true))).subscribe();}catch(e){status('Ошибка базы: '+e.message,true);alert('Ошибка подключения к Supabase: '+e.message)}}
+renderCalendar();renderLost();init();
 </script>
-</body>
-</html>
+</body></html>
